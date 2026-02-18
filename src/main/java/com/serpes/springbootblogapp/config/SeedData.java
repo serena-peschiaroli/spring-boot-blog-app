@@ -34,6 +34,7 @@ public class SeedData implements CommandLineRunner {
     // retrieves all existing posts from the database.
     @Override
     public void run(String... args) throws Exception{
+        seedAuthorities();
 
         List<Post> posts = postService.getAll();
         //if the repository is empty seeds data
@@ -60,7 +61,7 @@ public class SeedData implements CommandLineRunner {
             account2.setPassword("password");
             Set<Authority> authorities2 = new HashSet<>();
             authorityRepository.findById("ROLE_ADMIN").ifPresent(authorities2::add);
-            account2.setAuthorities(authorities1);
+            account2.setAuthorities(authorities2);
 
             accountService.save(account1);
             accountService.save(account2);
@@ -80,6 +81,20 @@ public class SeedData implements CommandLineRunner {
             postService.save(post1);
             postService.save(post2);
 
+        }
+    }
+
+    private void seedAuthorities() {
+        if (authorityRepository.findById("ROLE_USER").isEmpty()) {
+            Authority roleUser = new Authority();
+            roleUser.setName("ROLE_USER");
+            authorityRepository.save(roleUser);
+        }
+
+        if (authorityRepository.findById("ROLE_ADMIN").isEmpty()) {
+            Authority roleAdmin = new Authority();
+            roleAdmin.setName("ROLE_ADMIN");
+            authorityRepository.save(roleAdmin);
         }
     }
 }

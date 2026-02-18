@@ -4,15 +4,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.boot.autoconfigure.security.servlet.PathRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
-import static org.springframework.security.config.Customizer.withDefaults;
 import static org.springframework.security.web.util.matcher.AntPathRequestMatcher.antMatcher;
 
 @Configuration
@@ -25,17 +22,19 @@ public class WebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf->csrf.disable())
-                .headers(HeadersConfigurer::disable)
+                .csrf(csrf -> csrf.ignoringRequestMatchers(PathRequest.toH2Console()))
+                .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
                 .authorizeHttpRequests(auth -> {
-                    auth.requestMatchers(antMatcher("/css/**")).permitAll();
-                    auth.requestMatchers(antMatcher("/js/**")).permitAll();
+                    auth.requestMatchers(antMatcher("/styles/**")).permitAll();
+                    auth.requestMatchers(antMatcher("/script/**")).permitAll();
                     auth.requestMatchers(antMatcher("/images/**")).permitAll();
                     auth.requestMatchers(antMatcher("/fonts/**")).permitAll();
                     auth.requestMatchers(antMatcher("/webjars/**")).permitAll();
                     auth.requestMatchers(antMatcher("/")).permitAll();
+                    auth.requestMatchers(antMatcher("/login")).permitAll();
                     auth.requestMatchers(antMatcher("/register/**")).permitAll();
-                    auth.requestMatchers(antMatcher("/posts/**")).permitAll();
+                    auth.requestMatchers(HttpMethod.GET, "/posts/*").permitAll();
+                    auth.requestMatchers(antMatcher("/posts/**")).authenticated();
                     auth.requestMatchers(PathRequest.toH2Console()).permitAll();
                     auth.anyRequest().authenticated();
                 })
@@ -51,6 +50,7 @@ public class WebSecurityConfig {
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?logout")
+                        .permitAll()
                 );
 
         return http.build();
