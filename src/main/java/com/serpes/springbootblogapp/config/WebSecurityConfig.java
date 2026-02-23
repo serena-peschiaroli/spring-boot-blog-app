@@ -30,7 +30,9 @@ public class WebSecurityConfig {
                     auth.requestMatchers(antMatcher("/images/**")).permitAll();
                     auth.requestMatchers(antMatcher("/fonts/**")).permitAll();
                     auth.requestMatchers(antMatcher("/webjars/**")).permitAll();
+                    auth.requestMatchers(antMatcher("/.well-known/**")).permitAll();
                     auth.requestMatchers(antMatcher("/")).permitAll();
+                    auth.requestMatchers(antMatcher("/error")).permitAll();
                     auth.requestMatchers(antMatcher("/login")).permitAll();
                     auth.requestMatchers(antMatcher("/register/**")).permitAll();
                     auth.requestMatchers(HttpMethod.GET, "/posts/*").permitAll();
@@ -43,7 +45,7 @@ public class WebSecurityConfig {
                         .loginProcessingUrl("/login")
                         .usernameParameter("email")
                         .passwordParameter("password")
-                        .defaultSuccessUrl("/")
+                        .defaultSuccessUrl("/dashboard", true)
                         .failureUrl("/login?error")
                         .permitAll()
                 )

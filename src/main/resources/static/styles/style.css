@@ -1,0 +1,152 @@
+.dashboard-body {
+    margin: 0;
+    background: #f5f7fb;
+    color: #1f2937;
+    min-height: 100vh;
+}
+
+.dashboard-header {
+    background: linear-gradient(135deg, #0f4c81, #1f7aa5);
+    color: #fff;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.dashboard-header .subtitle {
+    margin: 0.3rem 0 0;
+    opacity: 0.9;
+}
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: calc(100vh - 94px);
+}
+
+.dashboard-sidebar {
+    background: #0b2f4a;
+    color: #fff;
+    padding: 1.25rem 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-sidebar h2 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sidebar-links a {
+    color: #dbe7f3;
+    text-decoration: none;
+    padding: 0.5rem 0.6rem;
+    border-radius: 0.35rem;
+}
+
+.sidebar-links a:hover,
+.sidebar-links a.active {
+    background: #144b72;
+    color: #fff;
+}
+
+.logout-form {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+.dashboard-main {
+    padding: 1.5rem;
+    display: grid;
+    gap: 1rem;
+}
+
+.dashboard-panel {
+    background: #fff;
+    border-radius: 0.65rem;
+    box-shadow: 0 2px 10px rgba(15, 76, 129, 0.1);
+    padding: 1rem;
+}
+
+.dashboard-panel h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(170px, 1fr));
+    gap: 0.75rem;
+}
+
+.quick-card {
+    border: 1px solid #dbe3ef;
+    border-radius: 0.5rem;
+    padding: 0.8rem;
+    text-decoration: none;
+    color: inherit;
+    background: #f9fbff;
+}
+
+.quick-card h4 {
+    margin: 0 0 0.4rem;
+    font-size: 1rem;
+}
+
+.quick-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #4b5563;
+}
+
+.report-list {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.report-list article {
+    border: 1px solid #e4e9f1;
+    border-radius: 0.5rem;
+    padding: 0.8rem;
+}
+
+.report-list h4 {
+    margin: 0 0 0.4rem;
+    font-size: 1rem;
+}
+
+.report-list p {
+    margin: 0;
+    color: #4b5563;
+}
+
+@media (max-width: 900px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-sidebar {
+        gap: 0.8rem;
+    }
+
+    .logout-form {
+        margin-top: 0;
+    }
+
+    .quick-grid {
+        grid-template-columns: 1fr;
+    }
+}

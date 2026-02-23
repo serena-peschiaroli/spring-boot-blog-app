@@ -3,6 +3,7 @@ package com.serpes.springbootblogapp.controllers;
 import com.serpes.springbootblogapp.models.Post;
 import com.serpes.springbootblogapp.services.PostService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -30,5 +31,11 @@ public class HomeController {
         model.addAttribute("posts", posts);
         // returns the name of the Thymeleaf template (home.html) that should be rendered, with model attributes.
         return "home";
+    }
+
+    @GetMapping("/dashboard")
+    public String dashboard(Authentication authentication, Model model) {
+        model.addAttribute("userEmail", authentication.getName());
+        return "dashboard";
     }
 }
